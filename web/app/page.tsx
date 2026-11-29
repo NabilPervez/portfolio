@@ -58,7 +58,7 @@ const what: Record<string, string> = {
   "Build & IT": "I build the thing too: web apps, prototypes and automation, so ideas get tested in days, not quarters.",
 };
 
-const appPicks = ["halal-passport", "chess-roguelite", "iqra", "noor"];
+const appPicks = ["halal-passport", "chess-roguelite", "barakaboost", "lift-more"];
 const marqueeA = ["Product management", "Agile / Scrum", "AI workflow design", "Gradial", "Adobe Experience Manager", "Jira + Rovo", "RAG", "Go-to-market"];
 const marqueeB = ["Riot Games", "Activision Blizzard", "LEGO", "Coca-Cola", "Red Bull", "Paramount+", "T-Mobile", "Call of Duty League"];
 const clients = ["Coca-Cola", "Paramount+", "Red Bull", "LEGO", "Activision Blizzard", "Riot Games", "T-Mobile", "Call of Duty League", "Overwatch League", "NACON", "Cloud9", "OpTic Gaming", "EVO", "Houston Outlaws"];
