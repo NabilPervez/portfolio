@@ -51,6 +51,9 @@ const IconMap: { [key: string]: React.ElementType } = {
     Utensils, Dumbbell, Refrigerator, Music, Crown, Spade, Sun, Code, Sparkles, Brain, CreditCard, Vote
 };
 
+const SECTIONS = ["Islamic", "Productivity", "Health & Fitness", "Games", "Tools & Experiments"];
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, "-");
+
 const PLAY = "https://play.google.com/store/apps/dev?id=7829300357127754405";
 
 export default function ProductsContent() {
@@ -77,9 +80,28 @@ export default function ProductsContent() {
                 <a href={PLAY} target="_blank" rel="noopener" className="mt-8 inline-flex items-center gap-2 h-11 px-6 rounded-full bg-g4 text-white text-[14px] font-medium hover:bg-g5 transition-colors">My apps on Google Play &rarr;</a>
             </div>
 
-            <div className="w-full">
-                <Masonry items={items} scaleOnHover={true} />
-            </div>
+            <nav aria-label="Product categories" className="mb-16 flex flex-wrap gap-2">
+                {SECTIONS.map((c) => (
+                    <a key={c} href={`#${slug(c)}`} className="h-10 inline-flex items-center px-5 rounded-full border border-foreground/15 text-[14px] font-medium hover:border-gold hover:text-gold transition-colors">
+                        {c} <span className="ml-2 text-secondary">{items.filter((i) => i.category === c).length}</span>
+                    </a>
+                ))}
+            </nav>
+
+            {SECTIONS.map((c) => {
+                const group = items.filter((i) => i.category === c);
+                if (!group.length) return null;
+                return (
+                    <section key={c} id={slug(c)} className="mb-24 scroll-mt-28">
+                        <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-8">
+                            {c} <span className="text-gold">.</span>
+                        </h2>
+                        <div className="w-full">
+                            <Masonry items={group} scaleOnHover={true} />
+                        </div>
+                    </section>
+                );
+            })}
 
             <div className="mt-24 text-center">
                 <p className="text-secondary mb-8">Want to build something together?</p>
