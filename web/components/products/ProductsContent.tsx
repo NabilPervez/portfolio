@@ -2,7 +2,6 @@
 
 import { FadeIn } from "@/components/FadeIn";
 import Link from "next/link";
-import Masonry from "@/components/Masonry";
 import productsData from "../../app/data/products.json";
 import {
     Heart,
@@ -56,61 +55,87 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, "-");
 
 const PLAY = "https://play.google.com/store/apps/dev?id=7829300357127754405";
 
+// Nabil 2026-12-16 audit: lead with three flagships, then the rest by group; experiments collapse into a "Lab".
+// Masonry removed (cards overlapped); /apps now redirects here.
+const FLAGSHIPS = ["halal-passport", "lift-more", "chess-roguelite"];
+
+type Item = (typeof productsData)[number] & { icon: React.ReactNode };
+
+function Card({ item, big = false }: { item: Item; big?: boolean }) {
+    return (
+        <a href={item.url} target="_blank" rel="noopener" className={`group flex flex-col justify-between gap-6 p-6 text-white transition-transform duration-300 hover:-translate-y-1 ${big ? "min-h-[280px] md:p-8" : "min-h-[200px]"}`} style={{ background: item.bgColor }}>
+            <span className="opacity-90" aria-hidden="true">{item.icon}</span>
+            <span>
+                <strong className={`block font-display leading-[.95] ${big ? "text-4xl md:text-5xl" : "text-2xl"}`} style={{ textShadow: "0 1px 2px rgba(0,0,0,.25)" }}>{item.title}</strong>
+                <span className="mt-3 block text-[15px] leading-snug text-white/90" style={{ textShadow: "0 1px 2px rgba(0,0,0,.3)" }}>{item.description}</span>
+                <span className="mt-4 inline-flex items-center gap-1 ed-mono text-white/90">Open <span aria-hidden="true">↗</span></span>
+            </span>
+        </a>
+    );
+}
+
 export default function ProductsContent() {
-    // Transform data to include React Nodes for icons
-    const items = productsData.map(item => {
+    const items: Item[] = productsData.map(item => {
         const IconComponent = IconMap[item.iconName] || HelpCircle;
-        return {
-            ...item,
-            icon: <IconComponent className="w-8 h-8" />
-        };
+        return { ...item, icon: <IconComponent className="w-8 h-8" /> };
     });
+    const flagships = FLAGSHIPS.map((id) => items.find((i) => i.id === id)).filter(Boolean) as Item[];
 
     return (
-        <FadeIn className="pt-32 pb-24 px-6 md:px-12 max-w-8xl mx-auto">
-            <div className="mb-24">
-                <span className="block text-sm font-medium tracking-[0.2em] uppercase text-gold mb-4">My Products</span>
-                <h1 className="text-5xl md:text-7xl font-display font-bold text-foreground leading-[0.9] mb-8">
-                    SaaS & <br />
-                    <span className="text-gold">Digital Tools</span>.
+        <FadeIn className="pt-32 pb-24 px-6 md:px-12 max-w-[1440px] mx-auto">
+            <div className="mb-20">
+                <span className="block ed-mono ed-gold mb-4">After hours</span>
+                <h1 className="text-6xl md:text-8xl font-display text-foreground leading-[0.9] mb-8">
+                    I build <br />
+                    <span className="ed-gold">after hours.</span>
                 </h1>
-                <p className="text-xl text-secondary font-light max-w-2xl leading-relaxed">
-                    Apps, games and tools I&apos;ve built and shipped, from faith and fitness to roguelites and RAG.
+                <p className="text-xl text-secondary max-w-2xl leading-relaxed">
+                    35+ apps shipped. A few are on Google Play. Most are free, private, and built for my community.
                 </p>
-                <a href={PLAY} target="_blank" rel="noopener" className="mt-8 inline-flex items-center gap-2 h-11 px-6 rounded-full bg-g4 text-white text-[14px] font-medium hover:bg-g5 transition-colors">My apps on Google Play &rarr;</a>
+                <a href={PLAY} target="_blank" rel="noopener" className="mt-8 inline-flex items-center gap-2 min-h-[48px] px-6 bg-foreground text-white ed-mono hover:bg-gold hover:text-foreground transition-colors">My apps on Google Play &rarr;</a>
             </div>
 
-            <nav aria-label="Product categories" className="mb-16 flex flex-wrap gap-2">
+            <section aria-labelledby="flagships-h" className="mb-24">
+                <h2 id="flagships-h" className="ed-mono ed-gold mb-6">Start here</h2>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    {flagships.map((it) => <Card key={it.id} item={it} big />)}
+                </div>
+            </section>
+
+            <nav aria-label="Product categories" className="mb-16 flex flex-wrap gap-2 border-t border-black/15 pt-10">
                 {SECTIONS.map((c) => (
-                    <a key={c} href={`#${slug(c)}`} className="h-10 inline-flex items-center px-5 rounded-full border border-foreground/15 text-[14px] font-medium hover:border-gold hover:text-gold transition-colors">
-                        {c} <span className="ml-2 text-secondary">{items.filter((i) => i.category === c).length}</span>
+                    <a key={c} href={`#${slug(c)}`} className="min-h-[44px] inline-flex items-center px-4 border border-black/20 ed-mono hover:border-foreground transition-colors">
+                        {c === "Islamic" ? "For the Ummah" : c === "Tools & Experiments" ? "Lab" : c} <span className="ml-2 text-secondary">{items.filter((i) => i.category === c).length}</span>
                     </a>
                 ))}
             </nav>
 
             {SECTIONS.map((c) => {
-                const group = items.filter((i) => i.category === c);
+                const group = items.filter((i) => i.category === c && !FLAGSHIPS.includes(i.id));
                 if (!group.length) return null;
+                const title = c === "Islamic" ? "For the Ummah" : c === "Tools & Experiments" ? "Lab" : c;
+                const grid = <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">{group.map((it) => <Card key={it.id} item={it} />)}</div>;
                 return (
-                    <section key={c} id={slug(c)} className="mb-24 scroll-mt-28">
-                        <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-8">
-                            {c} <span className="text-gold">.</span>
-                        </h2>
-                        <div className="w-full">
-                            <Masonry items={group} scaleOnHover={true} />
-                        </div>
+                    <section key={c} id={slug(c)} className="mb-20 scroll-mt-28">
+                        {c === "Tools & Experiments" ? (
+                            <details>
+                                <summary className="cursor-pointer list-none text-4xl md:text-5xl font-display text-foreground mb-8 min-h-[44px]">Lab: {group.length} experiments <span className="ed-mono ed-gold align-middle">+ open</span></summary>
+                                {grid}
+                            </details>
+                        ) : (
+                            <>
+                                <h2 className="text-4xl md:text-5xl font-display text-foreground mb-8">{title}</h2>
+                                {grid}
+                            </>
+                        )}
                     </section>
                 );
             })}
 
-            <div className="mt-24 text-center">
-                <p className="text-secondary mb-8">Want to build something together?</p>
-                <Link
-                    href="mailto:nabilpervezconsulting@gmail.com"
-                    className="inline-flex items-center gap-3 px-8 py-4 bg-foreground text-white rounded-full font-medium transition-all hover:bg-gold hover:text-white"
-                >
-                    Let&apos;s Talk Product
-                </Link>
+            <div className="mt-24 border-t border-black/15 pt-16 text-center">
+                <p className="ed-mono ed-gold mb-4">Your move</p>
+                <p className="text-4xl md:text-6xl font-display mb-8">Want to build something together?</p>
+                <a href="mailto:nabilpervezgg@gmail.com?subject=Let%27s%20build" className="inline-flex items-center min-h-[48px] px-7 bg-foreground text-white ed-mono transition-colors hover:bg-gold hover:text-foreground">Let&apos;s talk product</a>
             </div>
         </FadeIn>
     );

@@ -17,17 +17,17 @@ const outfit = localFont({
   ],
 });
 
-// Editorial home/about: Anton display + JetBrains Mono labels (self-hosted by next/font at build),
-// Switzer body from Fontshare.
+// Editorial system: Anton display + JetBrains Mono labels (self-hosted by next/font at build),
+// Outfit body (local). No third-party font calls.
 const anton = Anton({ variable: "--font-anton", subsets: ["latin"], weight: "400", display: "swap" });
 const mono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin"], weight: ["400", "500"], display: "swap" });
 
 // --- SEO CONFIGURATION ---
 const siteUrl = "https://nabilpervez.com";
 const siteName = "Nabil Pervez";
-const contactEmail = "nabilpervezconsulting@gmail.com";
-const defaultTitle = "Nabil Pervez | Product Manager, Scrum Master & AI SME";
-const defaultDescription = "Product manager, scrum master and AI SME in Dallas–Fort Worth. Former CTO of AOE Creative, shipping work for Riot Games, LEGO and Coca-Cola.";
+const contactEmail = "nabilpervezgg@gmail.com";
+const defaultTitle = "Nabil Pervez | Product Manager, Former Agency CTO, AI Lead";
+const defaultDescription = "Product manager and scrum master in Dallas–Fort Worth. Co-founder, co-owner and CTO of AOE Creative for Riot Games, LEGO, Coca-Cola and Activision Blizzard. Now building AI workflows that make busywork disappear.";
 const ogImage = `${siteUrl}/images/og.jpg`; // 1200x630
 const headshot = `${siteUrl}/images/nabil-headshot.jpg`;
 
@@ -39,9 +39,9 @@ export const metadata: Metadata = {
   },
   description: defaultDescription,
   keywords: [
-    "Nabil Pervez", "Product Manager", "Scrum Master", "AI SME", "AI Product Manager",
+    "Nabil Pervez", "Product Manager", "Scrum Master", "AI Product Manager", "AI automation", "AI workflow design",
     "Enterprise AI adoption", "Gradial", "Adobe Experience Manager", "MarTech",
-    "AOE Creative", "Agency CTO", "Esports agency", "Dallas product manager"
+    "AOE Creative", "Agency CTO", "Esports agency", "Gaming marketing", "Keynote speaker AI", "Dallas product manager", "DFW product manager"
   ],
   authors: [{ name: "Nabil Pervez", url: siteUrl }],
   creator: "Nabil Pervez",
@@ -70,7 +70,7 @@ export const metadata: Metadata = {
         url: ogImage,
         width: 1200,
         height: 630,
-        alt: "Nabil Pervez, Product Manager, Scrum Master & AI SME",
+        alt: "Nabil Pervez, product manager and former agency CTO",
       },
     ],
   },
@@ -100,7 +100,7 @@ const personJsonLd = {
   name: siteName,
   url: siteUrl,
   image: headshot,
-  jobTitle: "Product Manager, Scrum Master & AI SME",
+  jobTitle: "Product Manager & AI Lead",
   worksFor: {
     "@type": "Organization",
     name: "Nabil Pervez Consulting",
@@ -108,11 +108,14 @@ const personJsonLd = {
   },
   address: { "@type": "PostalAddress", addressLocality: "Dallas–Fort Worth", addressRegion: "TX", addressCountry: "US" },
   alumniOf: { "@type": "Organization", name: "AOE Creative" },
-  knowsAbout: ["Product management", "Scrum", "Enterprise AI adoption", "Adobe Experience Manager", "Gradial", "MarTech"],
+  hasOccupation: { "@type": "Occupation", name: "Product Manager", occupationLocation: { "@type": "City", name: "Dallas" } },
+  knowsAbout: ["Product management", "Scrum", "Enterprise AI adoption", "AI workflow automation", "Adobe Experience Manager", "Gradial", "MarTech", "Esports marketing", "Brand strategy"],
   sameAs: [
     "https://www.linkedin.com/in/perveznabil/",
     "https://nabilpervezconsulting.com/",
     "https://www.behance.net/aoecreative",
+    "https://github.com/NabilPervez",
+    "https://play.google.com/store/apps/dev?id=7829300357127754405",
   ],
   description: defaultDescription,
   email: contactEmail,
@@ -134,10 +137,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={outfit.variable}>
+    <html lang="en" className={`${outfit.variable} ${anton.variable} ${mono.variable}`}>
       <head>
-        <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="" />
-        <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

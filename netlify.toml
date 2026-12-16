@@ -14,6 +14,19 @@
   to = "https://nabilpervezconsulting.com/career-consulting"
   status = 301
 
+# Nabil 2026-12-16: /apps merged into /products.
+[[redirects]]
+  from = "/apps"
+  to = "/products#islamic"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/apps/"
+  to = "/products#islamic"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/*"
   to = "/404.html"

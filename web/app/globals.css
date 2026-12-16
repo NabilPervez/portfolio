@@ -3,26 +3,31 @@
 @theme {
   /* Nabil, 2026-11-21: friendly offshoot of NPC — white ground, green ramp, NPC gold as the highlight.
      Old navy (midnight) now maps to deep green so legacy pages pick up the new brand. */
-  --color-background: #ffffff;
+  --color-background: #F4F4F4;
   --color-foreground: #111111;
   --color-secondary: #5E5A54;
-  --color-accent: #A88A5E;
+  --color-accent: #7A5C2E;
   --color-gold: #C6A87C;
   --color-midnight: #111111;
   --color-g1: #F6F2EA;
   --color-g2: #E9DDC8;
   --color-g3: #C6A87C;
-  --color-g4: #8A6D44;
+  --color-g4: #7A5C2E;
   --color-g5: #111111;
   --color-hair: #E7E9E7;
 
   --font-sans: var(--font-outfit), system-ui, sans-serif;
-  --font-display: var(--font-outfit), system-ui, sans-serif;
+  --font-display: var(--font-anton), "Anton", Impact, sans-serif;
 }
+
+/* Nabil 2026-12-16: one editorial system site-wide. Anton display is always uppercase, single weight. */
+.font-display { font-weight: 400 !important; text-transform: uppercase; letter-spacing: -.005em; }
+.ed-mono { font-family: var(--font-mono), "JetBrains Mono", ui-monospace, monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+.ed-gold { color: #7A5C2E; }
 
 :root {
   --foreground: #0F1A15;
-  --background: #FFFFFF;
+  --background: #F4F4F4;
 }
 
 body {

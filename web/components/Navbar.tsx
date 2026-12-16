@@ -41,9 +41,9 @@ export function Navbar() {
             <div className="np-row">
                 <Link href="/" aria-label="Nabil Pervez, home" className="np-cell np-logo">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img className="np-word" src="/images/nabil-pervez-wordmark.png" alt="Nabil Pervez" width={480} height={224} />
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img className="np-mark" src="/n-logo.png" alt="" aria-hidden="true" width={500} height={500} />
+                    <img className="np-mark np-mark-fixed" src="/n-logo.png" alt="" aria-hidden="true" width={500} height={500} />
+                    {/* Nabil 2026-12-16: N mark + name (replaces the serif wordmark image) */}
+                    <span className="np-word np-word-text">Nabil Pervez</span>
                 </Link>
 
                 <nav aria-label="Main" className="np-links">

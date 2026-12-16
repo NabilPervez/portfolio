@@ -2,18 +2,21 @@
 
 // Editorial home (Nabil 2026-11-23): miguelrecio.es layout grammar + GSAP, carrying the
 // Nabil 2026-11-23: win interest first. Why → How → What, then proof (work, AOE, apps, voices). The journey lives on /about.
+// Nabil 2026-12-16 audit: story-hook hero, proof in the fold, outcomes on every row, 4 lanes, 3 AOE stats + crystal, 3-door close.
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
 import testimonialsData from "./data/testimonials.json";
 import products from "./data/products.json";
 import { bySlug, cardVisual } from "@/lib/caseStudies";
-import { skillset, aoeStats, aoeWins } from "@/components/qp";
+import { skillset } from "@/components/qp";
+import AoeCrystal from "@/components/AoeCrystal";
 import { LazyVideo } from "@/components/LazyVideo";
 import { useHomeMotion } from "@/hooks/useHomeMotion";
 import "./home.css";
 
 const CONTACT = "mailto:nabilpervezgg@gmail.com";
+const CALL = "mailto:nabilpervezgg@gmail.com?subject=20-minute%20call";
 const RESUME = "https://nabilpervez.github.io/resume/";
 
 const still = (slug: string) => {
@@ -42,32 +45,45 @@ const list = [
   { slug: "ellevens", name: "Ellevens", tag: "Brand", sector: "Esports" },
   { slug: "immortal-gates-of-pyre", name: "Immortal: Gates of Pyre", tag: "Product", sector: "Sunspear Games" },
 ];
+// Outcome shown on the row: the case study's stat, else these, else the tag.
+const outcome: Record<string, string> = {
+  "houston-outlaws": "Award winner · 10M+",
+  "immortal-gates-of-pyre": "$151K · 5× goal",
+};
+const rowResult = (slug: string, tag: string) => outcome[slug] ?? bySlug(slug)?.stat ?? tag;
 
 const how = [
-  { n: "01", t: "Listen.", d: "I listen to people: their problems, their day to day, their hopes and their dreams. The real need is usually one layer below the one in the ticket.", proof: "Help desk to CTO, users first" },
-  { n: "02", t: "Map the road.", d: "Then I figure out the roadmap to get there: one plan everyone can read, cut into steps a team can finish this week.", proof: "95% milestone adherence, teams of 30" },
-  { n: "03", t: "Get there faster.", d: "I use technology better than most, AI included, so the boring parts run themselves and people spend their time on what matters.", proof: "Request to live page, no retyping" },
+  { n: "01", t: "Listen.", d: "The ticket says \u201cupdate the banner.\u201d The real need is \u201cstop waiting a week for a banner.\u201d I listen until I find the one under the one.", proof: "Help desk to CTO, users first" },
+  { n: "02", t: "Map the road.", d: "One plan everyone can read, cut into steps a team can finish this week.", proof: "95% milestone adherence, teams of 30" },
+  { n: "03", t: "Make it run itself.", d: "Then I automate the boring part. A request form becomes a Jira ticket, then a live page. Nobody retypes a thing.", proof: "Request to live page, no retyping" },
 ]
 
-const what: Record<string, string> = {
-  "Product & delivery": "Roadmaps, scoping and go-live ownership. I take an idea to launch and keep it on time.",
-  "AI & automation": "Practical AI adoption: workflows people actually use, built on the tools you already pay for.",
-  "Content & MarTech": "AEM, Target and the content stack, set up so marketing can move without waiting on IT.",
-  "Brand & marketing": "Brands, campaigns and go-to-market for audiences that can smell inauthentic from a mile away.",
-  "Leadership": "Teams of designers, engineers and marketers who ship together, and get better while they do it.",
-  "Build & IT": "I build the thing too: web apps, prototypes and automation, so ideas get tested in days, not quarters.",
-};
+// Four lanes, in Nabil's order (AI, project, product, strategy). Chips come from the full skillset.
+const sk = (k: string) => skillset.find((g) => g.k === k)?.v ?? [];
+const lanes = [
+  { k: "AI & automation", d: "Workflows people actually use, built on the tools you already pay for.", v: [...sk("AI & automation"), "n8n", "Python"].filter((x, i, a) => a.indexOf(x) === i) },
+  { k: "Project delivery", d: "Scrum that keeps a 30-person team on time, with one plan everyone can read.", v: ["Agile / Scrum", "Waterfall", "Risk management", "Go-live ownership", "UAT / QA", ...sk("Leadership")] },
+  { k: "Product", d: "Idea to launch, and I can build the prototype myself.", v: ["Product management", "Roadmaps", "Scoping & SOWs", ...sk("Content & MarTech").slice(0, 4), "React", "Next.js"] },
+  { k: "Strategy & brand", d: "Go-to-market for audiences that can smell an ad a mile away.", v: [...sk("Brand & marketing"), "SEO", "Google Ads"] },
+];
 
 const appPicks = ["halal-passport", "chess-roguelite", "barakaboost", "lift-more"];
 const marqueeA = ["Product management", "Agile / Scrum", "AI workflow design", "Gradial", "Adobe Experience Manager", "Jira + Rovo", "RAG", "Go-to-market"];
 const marqueeB = ["Riot Games", "Activision Blizzard", "LEGO", "Coca-Cola", "Red Bull", "Paramount+", "T-Mobile", "Call of Duty League"];
+const aoeTop = [
+  { v: "$5M+", l: "Client portfolio managed" },
+  { v: "90%", l: "Client referral rate" },
+  { v: "3×", l: "Best Esports Agency of the Year finalist" },
+];
 const clients = ["Coca-Cola", "Paramount+", "Red Bull", "LEGO", "Activision Blizzard", "Riot Games", "T-Mobile", "Call of Duty League", "Overwatch League", "NACON", "Cloud9", "OpTic Gaming", "EVO", "Houston Outlaws"];
 
 export default function Home() {
   const root = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(0);
   const [proof, setProof] = useState(0);
-  const proofs = testimonialsData.slice(0, 3);
+  // Hero proof: punchy, clean quotes (Nabil 2026-12-16: not Dylan, nothing vulgar).
+  const proofs = [2, 3, 7].map((id) => testimonialsData.find((t) => t.id === id)).filter(Boolean) as typeof testimonialsData;
+  const voices = [2, 3, 5, 6, 8, 10].map((id) => testimonialsData.find((t) => t.id === id)).filter(Boolean) as typeof testimonialsData;
   const apps = appPicks.map((id) => products.find((p) => p.id === id)).filter(Boolean) as typeof products;
   useHomeMotion(root);
 
@@ -85,12 +101,10 @@ export default function Home() {
       <section className="h-hero wrap" aria-labelledby="h1">
         <div className="h-hero-copy">
           <h1 id="h1" className="h-display" data-lines>
-            <span className="ln"><span className="li">I make</span></span>
-            <span className="ln"><span className="li">complex</span></span>
-            <span className="ln"><span className="li">things</span></span>
-            <span className="ln"><span className="li a-gold">simple.</span></span>
+            <span className="ln"><span className="li"><span className="h-strike">From &ldquo;Can we?&rdquo;</span></span></span>
+            <span className="ln"><span className="li">to <span className="a-gold">&ldquo;It&rsquo;s live.&rdquo;</span></span></span>
           </h1>
-          <p className="h-mono h-fade">■ Product manager · Scrum master · AI SME</p>
+          <p className="h-mono h-fade">■ Product manager · Former agency CTO · Builds with AI</p>
         </div>
 
         <figure className="h-portrait h-fade">
@@ -101,12 +115,18 @@ export default function Home() {
         <div className="h-hero-foot">
           <div className="h-fade">
             <p className="h-lede">
-              Former CTO and co-founder of AOE Creative, a multi-million-dollar, award-winning agency trusted by Riot Games, Activision Blizzard, LEGO and Coca-Cola. Today I lead AI adoption at enterprise scale.
+              I&rsquo;m Nabil. I co-founded and co-own AOE Creative, an award-winning games agency, and ran its tech as CTO for Riot Games, LEGO, Coca-Cola and Activision Blizzard. Now I teach AI to do the busywork, so teams ship faster.
             </p>
             <div className="h-ctas">
-              <a className="h-btn h-btn-ink" href={CONTACT}><span className="dot"><ArrowRight size={16} /></span> Let&rsquo;s talk</a>
-              <Link className="h-btn h-btn-line" href="/portfolio"><span className="dot"><ArrowUpRight size={16} /></span> View portfolio</Link>
+              <a className="h-btn h-btn-ink" href={CALL}><span className="dot"><ArrowRight size={16} /></span> Book a 20-min call</a>
+              <Link className="h-btn h-btn-line" href="/portfolio"><span className="dot"><ArrowUpRight size={16} /></span> See the work</Link>
             </div>
+            <nav className="h-paths" aria-label="Find your way">
+              <span className="h-mono">I&rsquo;m here because</span>
+              <a href={RESUME} target="_blank" rel="noopener">I&rsquo;m hiring</a>
+              <Link href="/speaker">I need a speaker</Link>
+              <Link href="/products">I want the apps</Link>
+            </nav>
           </div>
 
           <div className="h-proof h-fade" onPointerEnter={() => (paused.current = true)} onPointerLeave={() => (paused.current = false)}>
@@ -133,11 +153,11 @@ export default function Home() {
 
       {/* ── Why ── */}
       <section className="h-sec wrap h-why" aria-labelledby="why-h">
-        <p id="why-h" className="h-mono h-label">01 · Why</p>
+        <p id="why-h" className="h-mono h-label">Why I do this</p>
         <p className="h-words a-statement" data-words>
-          As a practicing Muslim, it&rsquo;s my duty to help people and to leave the world a better place than I found it.
+          On the help desk I learned to hate fixing the same problem twice. My faith taught me why it matters: leave every place better than you found it.
         </p>
-        <p className="h-intro h-fade">That&rsquo;s the reason behind every product I ship, every team I lead and every process I automate. Work should make people&rsquo;s lives easier.</p>
+        <p className="h-intro h-fade">At work, the place is usually a process. So I find what repeats, make it simple, then make it run itself.</p>
       </section>
 
       {/* ── How (ink) ── */}
@@ -145,10 +165,10 @@ export default function Home() {
         <div className="h-sec wrap">
           <header className="h-sec-head h-split">
             <div>
-              <p className="h-mono h-label">02 · How</p>
-              <h2 id="how-h" className="h-display h-h2" data-lines>Listen first. Then find the road.</h2>
+              <p className="h-mono h-label">How I work</p>
+              <h2 id="how-h" className="h-display h-h2" data-lines>Think of me as the translator in the room.</h2>
             </div>
-            <p className="h-intro h-fade">I just happen to use technology better than most, so we get there faster.</p>
+            <p className="h-intro h-fade">Designers, engineers and the business all speak different languages. I speak all three, and turn them into one plan people can ship.</p>
           </header>
           <ol className="h-how">
             {how.map((s) => (
@@ -167,13 +187,13 @@ export default function Home() {
       <section className="h-sec wrap" id="skills" aria-labelledby="skills-h">
         <header className="h-sec-head h-split">
           <div>
-            <p className="h-mono h-label">03 · What</p>
-            <h2 id="skills-h" className="h-display h-h2" data-lines>What you get. Six disciplines, one person.</h2>
+            <p className="h-mono h-label">What you get</p>
+            <h2 id="skills-h" className="h-display h-h2" data-lines>Four jobs. One person. No handoffs.</h2>
           </div>
-          <p className="h-intro h-fade">Most teams hire separately for product, AI, MarTech, brand, leadership and engineering. I bring all six, so nothing gets lost in the handoff.</p>
+          <p className="h-intro h-fade">Most teams hire separately for AI, delivery, product and brand. I cover all four, so nothing gets lost between them.</p>
         </header>
         <div className="h-panels h-panels-paper">
-          {skillset.map((g, i) => {
+          {lanes.map((g, i) => {
             const isOpen = open === i;
             return (
               <article key={g.k} className={`h-panel${isOpen ? " open" : ""}`}>
@@ -184,7 +204,7 @@ export default function Home() {
                 </button>
                 <div id={`sk-${i}`} className="h-panel-body" role="region">
                   <div className="h-panel-in">
-                    {what[g.k] && <p className="h-what-out">{what[g.k]}</p>}
+                    <p className="h-what-out">{g.d}</p>
                     <ul className="h-chips">{g.v.map((x) => <li key={x} className="h-mono">{x}</li>)}</ul>
                   </div>
                 </div>
@@ -199,7 +219,7 @@ export default function Home() {
         <header className="h-sec-head">
           <p className="h-mono h-label">Selected work</p>
           <h2 id="work-h" className="h-display h-h2" data-lines>The biggest names in games called us.</h2>
-          <p className="h-intro h-fade">Six years at AOE Creative as co-founder, CTO and senior product manager. Ordered by client, largest first.</p>
+          <p className="h-intro h-fade">Six years, one agency I co-founded and co-own, and the biggest names in games. Here&rsquo;s what moved.</p>
         </header>
 
         <div className="h-cards">
@@ -232,7 +252,7 @@ export default function Home() {
                 <Link href={`/portfolio/${r.slug}`} className="h-row">
                   <span className="h-mono h-row-sector">{r.sector}</span>
                   <span className="h-row-title">{r.name}</span>
-                  <span className="h-mono h-tag">{r.tag}</span>
+                  <span className="h-mono h-tag h-result">{rowResult(r.slug, r.tag)}</span>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <span className="h-row-peek" aria-hidden="true"><img src={c.image} alt="" loading="lazy" /></span>
                   <ArrowRight className="h-row-arrow" size={22} />
@@ -255,23 +275,18 @@ export default function Home() {
               <p className="h-mono h-label">2018 – 2024 · AOE Creative</p>
               <h2 id="aoe-h" className="h-display h-h2" data-lines>We built the agency. I was its CTO.</h2>
             </div>
-            <p className="h-intro h-fade">I co-founded AOE Creative and grew it into a multi-million-dollar, award-winning agency, running product, tech and delivery for Riot Games, Activision Blizzard, LEGO, Coca-Cola, Red Bull, Paramount+ and the Call of Duty and Overwatch leagues.</p>
+            <p className="h-intro h-fade">I co-founded and co-own AOE Creative, and grew it into a multi-million-dollar, award-winning agency, running product, tech and delivery for Riot Games, Activision Blizzard, LEGO, Coca-Cola, Red Bull, Paramount+ and the Call of Duty and Overwatch leagues.</p>
           </header>
-          <dl className="h-aoe-stats">
-            {aoeStats.map((s) => (
-              <div key={s.l} className="h-fade"><dd className="h-display" data-count>{s.v}</dd><dt className="h-mono">{s.l}</dt></div>
-            ))}
-          </dl>
+          <div className="h-aoe-stage">
+            <dl className="h-aoe-stats h-aoe-3">
+              {aoeTop.map((s) => (
+                <div key={s.l} className="h-fade"><dd className="h-display" data-count>{s.v}</dd><dt className="h-mono">{s.l}</dt></div>
+              ))}
+            </dl>
+            <AoeCrystal className="h-aoe-crystal" />
+          </div>
           <div className="h-reel h-fade">
             <LazyVideo src="/media/home-reel.mp4" poster="/media/home-reel-poster.webp" label="AOE Creative highlight reel" className="h-reel-v" />
-          </div>
-          <div className="h-voices h-wins">
-            {aoeWins.map((w) => (
-              <figure key={w.c} className="h-voice h-fade">
-                <figcaption><span className="h-mono">{w.c}</span></figcaption>
-                <blockquote><strong className="h-display h-win-t" data-count>{w.t}</strong><br />{w.d}</blockquote>
-              </figure>
-            ))}
           </div>
         </div>
       </section>
@@ -281,7 +296,7 @@ export default function Home() {
         <div>
           <p className="h-mono h-label">After hours</p>
           <h2 id="apps-h" className="h-display h-h2" data-lines>I build to think. Then I ship it.</h2>
-          <p className="h-intro h-fade">Most product managers write the spec. I also build the thing, with AI as my pair: 35+ apps shipped and 100+ GitHub repos, from faith tools to games to a RAG over the Quran and Hadith.</p>
+          <p className="h-intro h-fade">Most nights I&rsquo;m building something. 35+ apps so far, from a halal food finder on Google Play to a chess roguelite. It keeps me honest as a PM: I hit every bug my users would.</p>
           <div className="h-ctas h-fade">
             <Link className="h-btn h-btn-ink" href="/products"><span className="dot"><ArrowRight size={16} /></span> See all products</Link>
             <a className="h-btn h-btn-line" href="https://github.com/NabilPervez" target="_blank" rel="noopener"><span className="dot"><ArrowUpRight size={16} /></span> GitHub</a>
@@ -305,10 +320,10 @@ export default function Home() {
       <section className="h-sec wrap" aria-labelledby="voices-h">
         <header className="h-sec-head">
           <p className="h-mono h-label">In their words</p>
-          <h2 id="voices-h" className="h-display h-h2" data-lines>People I&rsquo;ve worked with.</h2>
+          <h2 id="voices-h" className="h-display h-h2" data-lines>Don&rsquo;t take my word for it.</h2>
         </header>
         <div className="h-voices a-voices">
-          {testimonialsData.slice(0, 6).map((t) => (
+          {voices.map((t) => (
             <figure key={t.id} className="h-voice h-fade">
               <blockquote>&ldquo;{t.quote}&rdquo;</blockquote>
               <figcaption><strong>{t.author}</strong><span className="h-mono">{t.role}</span></figcaption>
@@ -326,15 +341,16 @@ export default function Home() {
       {/* ── Close band (gold) ── */}
       <section className="h-close" aria-labelledby="close-h">
         <div className="wrap">
-          <p className="h-mono h-label">Got a process that repeats?</p>
+          <p className="h-mono h-label">Your move</p>
           <h2 id="close-h" className="h-display h-close-title" data-lines>
-            <span className="ln"><span className="li">Let&rsquo;s make it</span></span>
-            <span className="ln"><span className="li">run itself.</span></span>
+            <span className="ln"><span className="li">So, what are</span></span>
+            <span className="ln"><span className="li">we building?</span></span>
           </h2>
-          <div className="h-ctas">
-            <a className="h-btn h-btn-ink" href={CONTACT}><span className="dot"><ArrowRight size={16} /></span> Let&rsquo;s talk</a>
-            <a className="h-btn h-btn-line" href={RESUME} target="_blank" rel="noopener"><span className="dot"><ArrowUpRight size={16} /></span> Resume</a>
-          </div>
+          <ul className="h-doors">
+            <li><a href={RESUME} target="_blank" rel="noopener"><strong>Hiring?</strong><span>Resume + a 20-min call</span><ArrowUpRight size={18} /></a></li>
+            <li><Link href="/speaker"><strong>Running an event?</strong><span>Talks and speaker kit</span><ArrowRight size={18} /></Link></li>
+            <li><a href="https://nabilpervezconsulting.com/" target="_blank" rel="noopener"><strong>A process to automate?</strong><span>My studio, NPC</span><ArrowUpRight size={18} /></a></li>
+          </ul>
         </div>
       </section>
 

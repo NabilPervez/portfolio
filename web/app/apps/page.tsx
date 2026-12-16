@@ -192,7 +192,7 @@ export default function AppsPage() {
                     <p className="font-display text-2xl font-bold">Feedback?</p>
                     <p className="mt-2 text-sm text-white/75">Found a bug or have an idea for an app? I&apos;d love to hear it.</p>
                     <a
-                        href="mailto:nabilpervezconsulting@gmail.com?subject=App%20feedback"
+                        href="mailto:nabilpervezgg@gmail.com?subject=App%20feedback"
                         className="mt-5 inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-semibold text-midnight transition hover:bg-white active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                     >
                         Contact me

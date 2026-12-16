@@ -55,3 +55,10 @@
 .np-mobile-layer { position: fixed; inset: 0; z-index: 60; pointer-events: none; }
 
 @media (prefers-reduced-motion: reduce) { .np-hdr, .np-hdr * { transition: none !important; } }
+
+/* 2026-12-16: N mark always shown, name set in the brand mono beside it */
+.np-logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+.np-mark.np-mark-fixed { position: static; transform: none !important; opacity: 1 !important; width: 40px; height: 40px; }
+.np-word.np-word-text { height: auto; font-family: var(--font-mono), "JetBrains Mono", ui-monospace, monospace; font-size: 13px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: #111; white-space: nowrap; }
+.is-compact .np-logo { width: auto; }
+.is-compact .np-word.np-word-text { opacity: 0; width: 0; overflow: hidden; }

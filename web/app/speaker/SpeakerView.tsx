@@ -4,17 +4,19 @@
 import { useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, Download, Plus } from "lucide-react";
 import { useHomeMotion } from "@/hooks/useHomeMotion";
+import testimonials from "../data/testimonials.json";
 import "../home.css";
 
-const EMAIL = "nabilpervezconsulting@gmail.com";
+const EMAIL = "nabilpervezgg@gmail.com";
 
+// Nabil 2026-12-16: three signature talks lead (with hooks); the rest are "also available".
 const topics = [
-  { tag: "Strategy", t: "The Agile Creative", d: "Creatives hate process, but they need it to scale. How to use Scrum, built for software, to run design and marketing.", points: ["Run a creative sprint without killing inspiration", "A definition of done for ambiguous assets", "Case study: shipping 40 assets for LEGO in record time"] },
-  { tag: "AI", t: "AI That People Actually Use", d: "Most AI rollouts stall after the demo. What it takes to get from pilot to a workflow that runs itself in a real enterprise.", points: ["Start with what repeats, not with the model", "Teaching AI tools your rules, not the other way round", "Case study: automating website updates end to end at T-Mobile"] },
-  { tag: "Culture", t: "Decoding the Gamer Generation", d: "Gaming isn't a hobby; it's the dominant culture of the next generation. Lessons from the front lines of esports.", points: ["Authenticity is the only currency that matters", "Community as a moat", "How to speak internet without sounding like a bot"] },
+  { tag: "AI", t: "AI That People Actually Use", d: "Most AI rollouts die after the demo. Here's one that made it into a real enterprise workflow, and what it takes to get from pilot to a process that runs itself.", points: ["Start with what repeats, not with the model", "Teaching AI tools your rules, not the other way round", "Case study: automating website updates end to end at T-Mobile"] },
+  { tag: "Strategy", t: "The Agile Creative", d: "Creatives hate process. Here's process they'll actually keep: how to use Scrum, built for software, to run design and marketing.", points: ["Run a creative sprint without killing inspiration", "A definition of done for ambiguous assets", "Case study: shipping 40 assets for LEGO in record time"] },
+  { tag: "Culture", t: "Decoding the Gamer Generation", d: "Gaming isn't a hobby anymore. It's the culture. How to show up for the next generation without sounding like a brand, from the front lines of esports.", points: ["Authenticity is the only currency that matters", "Community as a moat", "How to speak internet without sounding like a bot"] },
   { tag: "Tech ops", t: "The CTO in the Marketing Department", d: "Marketing is now a technical discipline. If your marketing leader doesn't understand the stack, you're losing money.", points: ["Bridging IT and marketing", "Using automation to cut grunt work by 20%", "Building a MarTech stack that scales"] },
-  { tag: "Branding", t: "Branding for a Digital Audience", d: "Digital-first branding isn't a logo; it's how you show up in the feed.", points: ["Visual identity systems for social", "Voice and tone that hold up", "Case study: Paramount Pictures"] },
-  { tag: "Process", t: "The Creative Brief That Inspires", d: "The brief is the most important creative asset. How to write one that sets teams free instead of boxing them in.", points: ["The four parts every brief needs", "Killing ambiguity early", "Briefing for Gen Z campaigns"] },
+  { tag: "Branding", t: "Your Brand Is How You Show Up in the Feed", d: "Digital-first branding isn't a logo; it's how you show up in the feed.", points: ["Visual identity systems for social", "Voice and tone that hold up", "Case study: Paramount Pictures"] },
+  { tag: "Process", t: "Your Brief Is the First Draft of the Work", d: "The brief is the most important creative asset. How to write one that sets teams free instead of boxing them in.", points: ["The four parts every brief needs", "Killing ambiguity early", "Briefing for Gen Z campaigns"] },
 ];
 
 const results = [
@@ -31,6 +33,12 @@ const results = [
 
 const brands = ["Coca-Cola", "LEGO", "Paramount Pictures", "Red Bull", "Riot Games", "Activision Blizzard", "T-Mobile", "NACON", "The Kraft Group", "SypherPK"];
 
+const signature = topics.slice(0, 3);
+const alsoAvailable = topics.slice(3);
+const speakerQuote = testimonials.find((t) => t.id === 9);
+
+const encode = (data: Record<string, string>) => new URLSearchParams(data).toString();
+
 export default function SpeakerView() {
   const root = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(0);
@@ -38,11 +46,24 @@ export default function SpeakerView() {
   useHomeMotion(root);
 
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setF({ ...f, [k]: e.target.value });
-  const send = (e: React.FormEvent) => {
-    e.preventDefault();
+  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+  const mailto = () => {
     const subject = `Speaker inquiry: ${f.date || "date TBD"}, ${f.location || "location TBD"}`;
     const body = `Event date: ${f.date}\nLocation: ${f.location}\nEst. audience size: ${f.audience}\nBudget: ${f.budget}\nBiggest challenge your audience faces: ${f.challenge}\n`;
     window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+  // Netlify Forms (form registered in public/__forms.html); falls back to email if it fails.
+  const send = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setStatus("sending");
+    try {
+      const res = await fetch("/__forms.html", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: encode({ "form-name": "speaker-inquiry", ...f }) });
+      if (!res.ok) throw new Error(String(res.status));
+      setStatus("sent");
+    } catch {
+      setStatus("idle");
+      mailto();
+    }
   };
 
   return (
@@ -74,7 +95,7 @@ export default function SpeakerView() {
           <dl className="h-stats a-stats h-fade">
             <div><dt className="h-mono">Events</dt><dd className="h-display">100s</dd></div>
             <div><dt className="h-mono">Largest crowd</dt><dd className="h-display" data-count>70K</dd></div>
-            <div><dt className="h-mono">Topics</dt><dd className="h-display" data-count>{topics.length}</dd></div>
+            <div><dt className="h-mono">Years in tech &amp; games</dt><dd className="h-display" data-count>14+</dd></div>
           </dl>
         </div>
       </section>
@@ -90,6 +111,12 @@ export default function SpeakerView() {
           Creativity without process is just chaos. I learned systems on the help desk, then spent six years as CTO of an esports agency building the engines behind the campaigns. Now I bring AI into the enterprise.
         </p>
         <p className="h-intro h-fade">I&rsquo;ve moderated, spoken, shoutcasted and hosted hundreds of events, for crowds of up to 70,000. Expect honesty, optimism and zero buzzwords.</p>
+        {speakerQuote && (
+          <figure className="s-quote h-fade">
+            <blockquote>&ldquo;{speakerQuote.quote}&rdquo;</blockquote>
+            <figcaption className="h-mono">{speakerQuote.author} · {speakerQuote.role}</figcaption>
+          </figure>
+        )}
       </section>
 
       {/* ── Topics ── */}
@@ -97,10 +124,10 @@ export default function SpeakerView() {
         <div className="h-sec wrap">
           <header className="h-sec-head">
             <p className="h-mono h-label">Signature talks</p>
-            <h2 id="topics-h" className="h-display h-h2" data-lines>Six talks. All tailored.</h2>
+            <h2 id="topics-h" className="h-display h-h2" data-lines>Three talks people ask for.</h2>
           </header>
           <div className="h-panels s-topics">
-            {topics.map((t, i) => {
+            {signature.map((t, i) => {
               const isOpen = open === i;
               return (
                 <article key={t.t} className={`h-panel${isOpen ? " open" : ""}`}>
@@ -118,6 +145,10 @@ export default function SpeakerView() {
                 </article>
               );
             })}
+          </div>
+          <div className="s-also h-fade">
+            <p className="h-mono h-label">Also available, tailored to your audience</p>
+            <ul>{alsoAvailable.map((t) => <li key={t.t}><strong>{t.t}.</strong> {t.d}</li>)}</ul>
           </div>
         </div>
       </section>
@@ -146,7 +177,7 @@ export default function SpeakerView() {
             <span className="ln"><span className="li">Tell me about</span></span>
             <span className="ln"><span className="li">your event.</span></span>
           </h2>
-          <form className="s-form" onSubmit={send}>
+          <form className="s-form" name="speaker-inquiry" onSubmit={send}>
             <label><span className="h-mono">Event date</span><input value={f.date} onChange={set("date")} placeholder="e.g. March 2027" /></label>
             <label><span className="h-mono">Location</span><input value={f.location} onChange={set("location")} placeholder="City or virtual" /></label>
             <label><span className="h-mono">Audience size</span><input value={f.audience} onChange={set("audience")} placeholder="e.g. 300" /></label>
@@ -154,9 +185,10 @@ export default function SpeakerView() {
             <label className="full"><span className="h-mono">Biggest challenge your audience faces</span><textarea rows={3} value={f.challenge} onChange={set("challenge")} /></label>
           </form>
           <div className="h-ctas">
-            <button type="button" className="h-btn h-btn-ink" onClick={send}><span className="dot"><ArrowRight size={16} /></span> Send inquiry</button>
+            <button type="button" className="h-btn h-btn-ink" onClick={send} disabled={status !== "idle"}><span className="dot"><ArrowRight size={16} /></span> {status === "sent" ? "Sent. Thank you!" : status === "sending" ? "Sending…" : "Send inquiry"}</button>
             <a className="h-btn h-btn-line" href="/speaker-kit.zip"><span className="dot"><ArrowUpRight size={16} /></span> Download speaker kit</a>
           </div>
+          <p className="h-mono s-status" role="status" aria-live="polite">{status === "sent" ? "Got it. I'll be in touch soon." : ""}</p>
         </div>
       </section>
     </div>

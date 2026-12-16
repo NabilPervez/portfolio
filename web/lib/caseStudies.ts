@@ -18,6 +18,7 @@ export type CaseStudy = {
   year?: string;
   tags: Tag[];
   stat?: string;
+  headline?: string;
   featured?: boolean;
   thumb: Img;
   role: string;

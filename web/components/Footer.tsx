@@ -9,8 +9,8 @@ export function Footer() {
         <footer className="bg-midnight text-white">
             <div className="mx-auto max-w-[1200px] px-[clamp(16px,5vw,64px)] py-16 grid gap-10 md:grid-cols-[2.4fr_1fr_1fr_1.4fr]">
                 <div className="min-w-0">
-                    <p className="text-[22px] font-semibold tracking-[-0.027em]">Nabil Pervez.</p>
-                    <p className="text-[14px] text-white/60 mt-2 max-w-[34ch]">I make complex things simple. Dallas–Fort Worth.</p>
+                    <p className="text-[40px] leading-none font-display">Nabil Pervez.</p>
+                    <p className="text-[14px] text-white/60 mt-2 max-w-[34ch]">I make complex things simple. Then I make them run themselves. Dallas–Fort Worth.</p>
                     <p className="text-[13px] text-white/45 mt-6">
                         I also run <a className="text-gold hover:text-white" href="https://nabilpervezconsulting.com/" target="_blank">Nabil Pervez Consulting</a> for client work.
                     </p>

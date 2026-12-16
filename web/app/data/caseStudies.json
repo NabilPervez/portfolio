@@ -16,7 +16,7 @@
    "h": 1000,
    "alt": "League of Legends EMEA Championship artwork"
   },
-  "role": "I co-led the EMEA Championships experience. As CTO I was the bridge between Riot, our creative team and the developers, scoping what could ship, running the build and holding the quality bar to Riot's standard.",
+  "role": "As CTO I was the bridge between Riot, our creative team and the developers, scoping what could ship, running the build and holding the quality bar to Riot's standard.",
   "task": "Create an interactive digital championship experience that met Riot's visual standards while coordinating the competing creative, technical, and operational requirements of three teams.",
   "strategy": [
    "UX Strategy",
@@ -207,7 +207,8 @@
    }
   },
   "org": "AOE Creative",
-  "cardVideo": "/media/aoe/2026-09-3-mobile-splash-card.mp4"
+  "cardVideo": "/media/aoe/2026-09-3-mobile-splash-card.mp4",
+  "headline": "Riot's EMEA finals, built to Riot's standard."
  },
  {
   "slug": "immortal-gates-of-pyre",
@@ -224,7 +225,7 @@
    "h": 1080,
    "alt": "Immortal: Gates of Pyre battle scene key art"
   },
-  "role": "I co-led Immortal: Gates of Pyre for Sunspear Games. As CTO I produced the UI, managed the Kickstarter campaign end to end, ran video production and built the website, while we shaped the identity system together.",
+  "role": "As CTO I produced the UI, managed the Kickstarter campaign end to end, ran video production and built the website, while we shaped the identity system together.",
   "task": "Build a scalable identity and interface system for a completely new fantasy RTS IP with no existing visual equity or audience recognition.",
   "strategy": [
    "Brand Strategy",
@@ -406,7 +407,8 @@
    }
   },
   "org": "AOE Creative",
-  "cardVideo": "/media/aoe/2026-09-desktop-gif-card.mp4"
+  "cardVideo": "/media/aoe/2026-09-desktop-gif-card.mp4",
+  "headline": "An indie RTS that raised 5× its Kickstarter goal."
  },
  {
   "slug": "paramount-players",
@@ -424,7 +426,7 @@
    "h": 703,
    "alt": "The cast of Players in Fugitive team jerseys"
   },
-  "role": "I co-led the Fugitive branding for Paramount+ and Funny or Die's PLAYERS. As CTO I ran the fast-turnaround schedule and the research into how real League of Legends team brands evolved, then managed design through logos, jerseys and merch.",
+  "role": "As CTO I ran the fast-turnaround schedule and the research into how real League of Legends team brands evolved, then managed design through logos, jerseys and merch.",
   "task": "Create an esports organization that never existed and give it enough visual history to convince knowledgeable League of Legends fans that it had.",
   "strategy": [
    "Brand Strategy",
@@ -609,7 +611,8 @@
    "/images/portfolio/team-fugitive/cde8d7131606503.62accc5186b73.webp",
    "/images/portfolio/team-fugitive/e975d4131606503.62acba1931539.mp4"
   ],
-  "cardVideo": "/media/aoe/2026-09-fug-logoanimation-card.mp4"
+  "cardVideo": "/media/aoe/2026-09-fug-logoanimation-card.mp4",
+  "headline": "A fake esports team with a real brand."
  },
  {
   "slug": "call-of-duty-league",
@@ -628,7 +631,7 @@
    "h": 1080,
    "alt": "Call of Duty League champions on stage, facing the crowd"
   },
-  "role": "I co-led CDL's social and creative program. As CTO I built and ran the production pipelines that let a large team turn out high volumes of graphics, motion and video for Majors and Champs on tight live-event deadlines.",
+  "role": "As CTO I built and ran the production pipelines that let a large team turn out high volumes of graphics, motion and video for Majors and Champs on tight live-event deadlines.",
   "task": "Amplify CDL's social presence year-round and scale creative for Majors and Champs, translating the intensity of competition into fan-first digital storytelling.",
   "strategy": [
    "Campaign & Tournament Strategy",
@@ -774,7 +777,8 @@
    "image": null
   },
   "org": "AOE Creative",
-  "cardVideo": "/media/aoe/2025-10-adobe-express-cdl-championsanimation-dallas-card.mp4"
+  "cardVideo": "/media/aoe/2025-10-adobe-express-cdl-championsanimation-dallas-card.mp4",
+  "headline": "270M impressions, one live season at a time."
  },
  {
   "slug": "overwatch-league",
@@ -793,7 +797,7 @@
    "h": 703,
    "alt": "Black, white and orange Overwatch League illustration"
   },
-  "role": "I co-led AOE's work for the Overwatch League. As CTO I managed production across social, live events and community, and led the pivot to digital-first content when live events stopped in 2020. We were also the first agency to work directly with Blizzard on in-game assets.",
+  "role": "As CTO I managed production across social, live events and community, and led the pivot to digital-first content when live events stopped in 2020. We were also the first agency to work directly with Blizzard on in-game assets.",
   "task": "Build and evolve a global esports social presence that captured the energy of live competition.",
   "strategy": [
    "Social Strategy",
@@ -965,7 +969,8 @@
    }
   },
   "org": "AOE Creative",
-  "cardVideo": "/media/aoe/2025-10-ow-grandfinalswinnersshd-ani-2-card.mp4"
+  "cardVideo": "/media/aoe/2025-10-ow-grandfinalswinnersshd-ani-2-card.mp4",
+  "headline": "When live events stopped, the league kept talking."
  },
  {
   "slug": "coca-cola",
@@ -982,8 +987,8 @@
    "h": 1080,
    "alt": "Coca-Cola robot vending drone on the Coca-Cola ribbon"
   },
-  "role": "I co-led Coca-Cola's esports campaign. As CTO I owned the campaign plan, the ad sets and the delivery schedule, and made sure the work hit Coke's reach goal on time.",
-  "task": "Design a campaign that authentically connects Coca-Cola's “Bringing People Together” brand values to esports and gaming audiences.",
+  "role": "As CTO I owned the campaign plan, the ad sets and the delivery schedule, and made sure the work hit Coke's reach goal on time.",
+  "task": "Make gamers feel like Coke belongs in their world, and hit a 2M reach goal while doing it.",
   "strategy": [
    "Campaign Development & Messaging",
    "Paid Digital Media Optimization",
@@ -998,10 +1003,10 @@
   ],
   "challenge": {
    "heading": [
-    "Bringing People",
-    "Together"
+    "Tourists don't",
+    "win gamers"
    ],
-   "body": "Coke wanted to show up in esports in a way that felt like Coke: togetherness, youth and joy. Earlier campaigns in the space hit their numbers but lost the brand's voice. We needed both.",
+   "body": "Brands usually show up in gaming like tourists: a logo on a stream, then gone. Earlier campaigns in the space hit their numbers but lost the brand's voice. Coke wanted both: the reach, and the feeling of Coke.",
    "image": {
     "src": "/media/aoe/2025-09-cokebg2-1920.webp",
     "srcSet": "/media/aoe/2025-09-cokebg2-640.webp 640w, /media/aoe/2025-09-cokebg2-1280.webp 1280w, /media/aoe/2025-09-cokebg2-1920.webp 1920w",
@@ -1012,13 +1017,13 @@
   },
   "approach": {
    "heading": [
-    "Better",
-    "Together"
+    "Start from",
+    "the squad"
    ],
    "bullets": [
-    "Worked with Coca-Cola stakeholders to align on vision and values.",
-    "Built concepts inspired by gaming's shared experiences of “bringing people together”, from in-game items like Apex Legends' healing drone to nostalgic arcade machines.",
-    "Balanced brand storytelling with performance marketing, ensuring Coke's identity was embedded in every asset."
+    "We started from what gamers already love about playing together. The Apex Legends healing drone, the thing that keeps your squad alive, became a Coke-red concept.",
+    "Arcade machines and other shared gaming moments became the nostalgic second act.",
+    "Every asset balanced brand storytelling with performance marketing, so Coke's identity lived in each ad, not just the logo."
    ],
    "gallery": [
     {
@@ -1054,8 +1059,8 @@
   },
   "work": {
    "heading": [
-    "Real",
-    "Magic"
+    "The",
+    "ad sets"
    ],
    "blocks": [
     {
@@ -1104,8 +1109,8 @@
   },
   "results": {
    "heading": [
-    "View",
-    "Happiness"
+    "Past the goal,",
+    "at half the cost"
    ],
    "stats": [
     {
@@ -1128,7 +1133,8 @@
     "alt": "Coca-Cola campaign ad collection"
    }
   },
-  "org": "AOE Creative"
+  "org": "AOE Creative",
+  "headline": "How Coke earned a seat at the gaming table."
  },
  {
   "slug": "lego_27",
@@ -1145,7 +1151,7 @@
    "h": 1080,
    "alt": "LEGO astronaut minifigure on a yellow background"
   },
-  "role": "I co-led the LEGO Games identity. As CTO I ran the project, partner and community guidance, and the social and newsletter strategy that announced the new direction.",
+  "role": "As CTO I ran the project, partner and community guidance, and the social and newsletter strategy that announced the new direction.",
   "task": "Modernize LEGO's gaming identity with a new logo and visual system that reflects modern gaming culture while staying true to LEGO's DNA of play.",
   "strategy": [
    "Brand Strategy & Architecture",
@@ -1294,7 +1300,8 @@
    "/images/portfolio/lego_27/df5548126553707.614b7baabf837.webp",
    "/images/portfolio/lego_27/fdb310126553707.615376f58e9ef.webp"
   ],
-  "cardVideo": "/media/aoe/2025-09-lego-logo-reveal-card.mp4"
+  "cardVideo": "/media/aoe/2025-09-lego-logo-reveal-card.mp4",
+  "headline": "A new global look for LEGO Games."
  },
  {
   "slug": "metal-umbrella",
@@ -1311,7 +1318,7 @@
    "h": 704,
    "alt": "Metal Umbrella anime-style brand illustration"
   },
-  "role": "I co-led Metal Umbrella from the ground floor. As CTO I managed everything from naming and logo work through product design and the go-to-market plan for SypherPK's launch drops.",
+  "role": "As CTO I managed everything from naming and logo work through product design and the go-to-market plan for SypherPK's launch drops.",
   "task": "Launch SypherPK's fashion-first streetwear brand, building an identity that transcends streamer merch to stand as a lifestyle label.",
   "strategy": [
    "Brand Strategy & Positioning",
@@ -1446,7 +1453,8 @@
    "/images/portfolio/metal-umbrella/metal-umbrella-ad9b86124334787-6101b294bb504.webp",
    "/images/portfolio/metal-umbrella/metal-umbrella-fe1d12124334787-6101b294bbaff.webp"
   ],
-  "cardVideo": "/media/aoe/2025-10-mu-behance-animation-12-card.mp4"
+  "cardVideo": "/media/aoe/2025-10-mu-behance-animation-12-card.mp4",
+  "headline": "Two launch drops. Both sold out."
  },
  {
   "slug": "houston-outlaws",
@@ -1465,7 +1473,7 @@
    "h": 703,
    "alt": "Houston Outlaws player Jake in the green team jersey"
   },
-  "role": "I co-led the Houston Outlaws brand and community launch. As CTO I managed the identity rollout and the activation plan that built a fanbase from scratch across Texas.",
+  "role": "As CTO I managed the identity rollout and the activation plan that built a fanbase from scratch across Texas.",
   "task": "Create a brand identity and community activation plan for a new Overwatch League team that could rally fans across Texas while competing against global rivals.",
   "strategy": [
    "Brand Identity & Voice",
@@ -1607,6 +1615,7 @@
    }
   },
   "org": "AOE Creative",
-  "cardVideo": "/media/aoe/2025-09-bandtogetherclip-card.mp4"
+  "cardVideo": "/media/aoe/2025-09-bandtogetherclip-card.mp4",
+  "headline": "A Texas fanbase, built from scratch."
  }
 ]

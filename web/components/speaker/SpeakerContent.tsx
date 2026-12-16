@@ -99,7 +99,7 @@ Event Date & Location: ${formData.eventDate}, ${formData.location}
 Audience Size: ${formData.audienceSize}
 Biggest Challenge: ${formData.challenge}
         `;
-        window.location.href = `mailto:nabilpervezconsulting@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        window.location.href = `mailto:nabilpervezgg@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     };
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -326,7 +326,7 @@ Biggest Challenge: ${formData.challenge}
 
                         <StarBorder
                             as="a"
-                            href={`mailto:nabilpervezconsulting@gmail.com?subject=Speaker Inquiry&body=${encodeURIComponent("Event Date:\nLocation:\nEst. Audience Size:\nBudget / Pricing:\nWhat is the biggest challenge your audience is facing?:\n")}`}
+                            href={`mailto:nabilpervezgg@gmail.com?subject=Speaker Inquiry&body=${encodeURIComponent("Event Date:\nLocation:\nEst. Audience Size:\nBudget / Pricing:\nWhat is the biggest challenge your audience is facing?:\n")}`}
                             className="w-full flex justify-center py-4 text-cyan-400 font-bold tracking-widest uppercase cursor-pointer"
                         >
                             Send Inquiry

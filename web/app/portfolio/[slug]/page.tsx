@@ -11,8 +11,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = bySlug((await params).slug);
   if (!p) return { title: "Project Not Found" };
-  const description = (p.task || p.role || p.challenge.body).slice(0, 160);
-  return pageMeta(`/portfolio/${p.slug}`, p.title, description, p.thumb.src);
+  const lead = [p.stat, p.task || p.challenge.body].filter(Boolean).join(". ");
+  const description = lead.length > 158 ? `${lead.slice(0, 155).replace(/\s+\S*$/, "")}…` : lead;
+  const title = p.headline ? `${p.title}: ${p.headline.replace(/\.$/, "")}` : `${p.title} Case Study`;
+  return pageMeta(`/portfolio/${p.slug}`, title, description, p.thumb.src);
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {

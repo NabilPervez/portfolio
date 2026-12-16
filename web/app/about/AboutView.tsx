@@ -2,10 +2,10 @@
 
 // About (editorial, 2026-11-23): main's six-chapter story in the home.css / useHomeMotion grammar.
 import Link from "next/link";
-import { useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
+import { useRef } from "react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import testimonials from "@/app/data/testimonials.json";
-import { certs, skillset, aoeStats, aoeWins } from "@/components/qp";
+import { certs, skillset } from "@/components/qp";
 import { useHomeMotion } from "@/hooks/useHomeMotion";
 import "../home.css";
 
@@ -17,31 +17,37 @@ const chapters = [
     n: "01", years: "2011 – 2014", title: "The help desk.", org: "Fujitsu · T-Mobile",
     story: "I started where every user problem lands first. At T-Mobile I was promoted from Tier 1 through Tier 3, then trainer, then Functional Analyst. I learned to listen, to write things down, and to hate fixing the same problem twice.",
     wins: ["Cut average ticket resolution from 24 hours to 8", "98% SLA compliance, 90% first-call resolution", "Training that shortened onboarding by 20%"],
+    lesson: "If you fix the same problem twice, you didn't fix it.",
   },
   {
     n: "02", years: "2014 – 2016", title: "The startup years.", org: "MutualMind",
     story: "At a startup there's no one to hand things to, so I learned to be self-sufficient: figure it out, own it, ship it. Wearing every hat turned my interest in technology into a love of building things myself.",
     wins: ["Wore every hat: support, ops and product", "Learned to own problems end to end", "Started building my own tools instead of waiting for them"],
+    lesson: "Nobody is coming to build it for you. So learn to build it.",
   },
   {
     n: "03", years: "2016 – 2018", title: "The esports years.", org: "PVP Live · Infinite Esports",
     story: "I followed my love of games into esports, first in support, then in marketing and project management. This is where I learned audiences: what makes people show up, share and stay.",
     wins: ["Grew PVP Live to 3M+ monthly active users", "Award-winning Houston Outlaws campaign, 10M+ impressions", "Events of 10K+ attendees each"],
+    lesson: "Audiences can smell an ad. You have to earn your seat at the table.",
   },
   {
-    n: "04", years: "2018 – 2024", title: "Building an award-winning agency.", org: "AOE Creative · Co-founder, CTO & Senior PM",
+    n: "04", years: "2018 – 2024", title: "Building an award-winning agency.", org: "AOE Creative · Co-founder, co-owner, CTO & Senior PM",
     story: "We co-founded AOE and grew it into a multi-million-dollar, award-winning agency. I ran product, tech and delivery: websites, SaaS, AR/VR filters, campaigns and brands for the biggest names in games.",
     wins: ["$5M+ portfolio for LEGO, Riot, Activision Blizzard, Coca-Cola, Red Bull", "Teams of up to 30, 95% milestone adherence", "90% referral rate, 3× Agency of the Year finalist"],
+    lesson: "The best result isn't the reach number. It's a teammate's first credit on a brand this big.",
   },
   {
     n: "05", years: "2024 – 2025", title: "Going all in on AI.", org: "Prospera Financial · Nabil Pervez Consulting",
     story: "I saw where things were heading and got my hands dirty. I built a RAG system on Microsoft Copilot, automated PC builds end to end, and started consulting on AI strategy and MarTech for other businesses.",
     wins: ["RAG on Microsoft Copilot across company knowledge", "PC build time cut by 90% with PowerShell, Autopilot and Intune", "15% fewer security incidents"],
+    lesson: "Start with what repeats, not with the model.",
   },
   {
-    n: "06", years: "2025 – now", title: "Back to T-Mobile.", org: "Content Producer · AI SME",
+    n: "06", years: "2025 – now", title: "Full circle.", org: "Content Producer · AI SME",
     story: "Thirteen years after the help desk, I came back to automate the repetitive work I used to fight. I'm the AI SME for our digital content org, a Gradial practitioner, and lead content author on Zipline, where I connected an AI intake form, Jira with Rovo, and Gradial so simple site updates run themselves in AEM.",
     wins: ["Zipline automated from request to live page", "12+ Gradial rules built and deployed", "Shaped Gradial's roadmap: real-time ticket feedback, ticket-refinement chatbot"],
+    lesson: "The work I used to fight is now the work I automate.",
   },
 ];
 
@@ -59,11 +65,10 @@ const awards = [
 ];
 
 const education = ["Full Stack Web Development, NuCamp Coding Bootcamp", "Computer Science, University of Texas at Dallas", "A.S., Computer Science, Collin College"];
-const quoteIds = [10, 3, 6, 5, 8, 1];
+const quoteIds = [10, 3, 6, 5, 8, 2];
 
 export default function AboutView() {
   const root = useRef<HTMLDivElement>(null);
-  const [open, setOpen] = useState(chapters.length - 1);
   const quotes = quoteIds.map((id) => testimonials.find((t) => t.id === id)).filter(Boolean) as typeof testimonials;
   const skillWords = skillset.flatMap((g) => g.v.slice(0, 3));
   useHomeMotion(root);
@@ -115,30 +120,28 @@ export default function AboutView() {
         <div className="h-sec wrap">
           <header className="h-sec-head">
             <p className="h-mono h-label">The story</p>
-            <h2 id="career-h" className="h-display h-h2" data-lines>Six chapters. One thread.</h2>
+            <h2 id="career-h" className="h-display h-h2" data-lines>Six jobs. Six lessons. One thread.</h2>
           </header>
           <div className="h-panels">
-            {chapters.map((c, i) => {
-              const isOpen = open === i;
-              return (
-                <article key={c.n} className={`h-panel${isOpen ? " open" : ""}`}>
-                  <button type="button" className="h-panel-btn a-job-btn" aria-expanded={isOpen} aria-controls={`ch-${i}`} onClick={() => setOpen(isOpen ? -1 : i)}>
-                    <span className="h-mono a-year">{c.n} · {c.years}</span>
-                    <span className="h-display h-panel-title a-job">{c.title}</span>
-                    <span className="h-plus"><Plus size={20} /></span>
-                  </button>
-                  <div id={`ch-${i}`} className="h-panel-body" role="region">
-                    <div className="h-panel-in a-job-in">
-                      <div>
-                        <p className="h-mono a-role">{c.org}</p>
-                        <p className="h-panel-text">{c.story}</p>
-                      </div>
-                      <ul className="a-points">{c.wins.map((w) => <li key={w}>{w}</li>)}</ul>
+            {/* Nabil 2026-12-16: chapters always open (hidden stories don't get read), each with its lesson. */}
+            {chapters.map((c) => (
+              <article key={c.n} className="h-panel open a-chapter">
+                <div className="h-panel-btn a-job-btn">
+                  <span className="h-mono a-year">{c.n} · {c.years}</span>
+                  <h3 className="h-display h-panel-title a-job">{c.title}</h3>
+                </div>
+                <div className="h-panel-body">
+                  <div className="h-panel-in a-job-in">
+                    <div>
+                      <p className="h-mono a-role">{c.org}</p>
+                      <p className="h-panel-text">{c.story}</p>
+                      <p className="a-lesson"><span className="h-mono">What it taught me</span>{c.lesson}</p>
                     </div>
+                    <ul className="a-points">{c.wins.map((w) => <li key={w}>{w}</li>)}</ul>
                   </div>
-                </article>
-              );
-            })}
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -151,24 +154,11 @@ export default function AboutView() {
             <h2 id="aoe-h" className="h-display h-h2" data-lines>AOE Creative made my career.</h2>
           </div>
           <div className="h-fade">
-            <p className="h-intro">We started AOE in 2018 with a simple idea: games and esports deserved an agency that actually understood them. Six years later we were working with Riot Games, Activision Blizzard, LEGO, Coca-Cola, Red Bull and Paramount+, and we were a three-time finalist for Best Esports Agency of the Year.</p>
+            <p className="h-intro">We started AOE in 2018, and I co-own it to this day. The idea was simple. Games and esports deserved an agency that actually understood them. Six years later we were working with Riot Games, Activision Blizzard, LEGO, Coca-Cola, Red Bull and Paramount+, and we were a three-time finalist for Best Esports Agency of the Year.</p>
             <p className="h-intro">As CTO and senior product manager, I owned how the work got made: websites, SaaS, mobile apps, AR/VR filters, campaigns and brands. I ran the sprints, standups and retros, managed 10 to 15 direct reports, and led teams of up to 30.</p>
             <p className="h-intro">The best part was the people. For a lot of our team, AOE meant their first credits on brands this big, and that&rsquo;s still the work I&rsquo;m proudest of.</p>
           </div>
         </header>
-        <dl className="h-aoe-stats a-aoe-stats">
-          {aoeStats.map((s) => (
-            <div key={s.l} className="h-fade"><dd className="h-display" data-count>{s.v}</dd><dt className="h-mono">{s.l}</dt></div>
-          ))}
-        </dl>
-        <div className="h-voices h-wins">
-          {aoeWins.map((w) => (
-            <figure key={w.c} className="h-voice h-fade">
-              <figcaption><span className="h-mono">{w.c}</span></figcaption>
-              <blockquote><strong className="h-display h-win-t" data-count>{w.t}</strong><br />{w.d}</blockquote>
-            </figure>
-          ))}
-        </div>
         <div className="h-center h-fade">
           <Link className="h-btn h-btn-ink" href="/portfolio"><span className="dot"><ArrowRight size={16} /></span> See the case studies</Link>
         </div>
@@ -200,7 +190,7 @@ export default function AboutView() {
       <section className="h-sec wrap" aria-labelledby="skills-h">
         <header className="h-sec-head">
           <p className="h-mono h-label">Skillset</p>
-          <h2 id="skills-h" className="h-display h-h2" data-lines>Six disciplines, one person.</h2>
+          <h2 id="skills-h" className="h-display h-h2" data-lines>The full toolkit.</h2>
         </header>
         <div className="a-skills">
           {skillset.map((g) => (
@@ -255,7 +245,7 @@ export default function AboutView() {
             <span className="ln"><span className="li">yours?</span></span>
           </h2>
           <div className="h-ctas">
-            <a className="h-btn h-btn-ink" href={CONTACT}><span className="dot"><ArrowRight size={16} /></span> Let&rsquo;s talk</a>
+            <a className="h-btn h-btn-ink" href={`${CONTACT}?subject=20-minute%20call`}><span className="dot"><ArrowRight size={16} /></span> Tell me over a 20-min call</a>
             <Link className="h-btn h-btn-line" href="/portfolio"><span className="dot"><ArrowUpRight size={16} /></span> See my work</Link>
           </div>
         </div>

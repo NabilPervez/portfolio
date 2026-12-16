@@ -72,20 +72,35 @@ export function CaseStudy({ p, next }: { p: CS; next: { slug: string; title: str
         <div className="absolute inset-0 bg-gradient-to-t from-midnight via-midnight/50 to-midnight/20" aria-hidden="true" />
         <div className={`${wrap} relative pb-14 pt-40 md:pb-20`}>
           <p className="eyebrow"><Link href="/portfolio" className="hover:text-white">Portfolio</Link> // {p.client}</p>
-          <h1 className="mt-5 font-display text-[clamp(2.6rem,6.6vw,6.5rem)] font-bold leading-[0.95]">{p.title}</h1>
-          <p className="mt-6 flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold text-white/70">
+          <h1 className="mt-5 max-w-5xl font-display text-[clamp(2.6rem,6.6vw,6.5rem)] font-bold leading-[0.92]">{p.headline ?? p.title}</h1>
+          <p className="mt-6 flex flex-wrap gap-x-5 gap-y-1 ed-mono text-white/70">
+            {p.headline && <span className="text-white">{p.title}</span>}
             {p.tags.map((t) => <span key={t}>{t}</span>)}
-            {p.stat && <span className="text-gold">{p.stat}</span>}
           </p>
         </div>
       </header>
 
+      {/* Nabil 2026-12-16: results first for skimmers, then the story. */}
+      {(p.results.stats.length > 0 || p.stat) && (
+        <section className="border-b border-white/10 bg-black" aria-label="Results at a glance">
+          <ul className={`${wrap} grid grid-cols-1 gap-px sm:grid-cols-3`}>
+            {(p.results.stats.length > 0 ? p.results.stats.slice(0, 3) : [{ value: p.stat!.split(" ")[0], label: p.stat!.split(" ").slice(1).join(" ") }]).map((s) => (
+              <li key={s.label} className="py-8 pr-6">
+                <p className="font-display text-5xl text-gold md:text-6xl">{s.value}</p>
+                <p className="mt-2 ed-mono text-white">{s.label}</p>
+                {"note" in s && s.note && <p className="mt-1 text-sm text-white/60">{s.note}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       <section className={`${wrap} grid gap-12 py-24 md:grid-cols-12 md:py-32`} aria-label="Project details">
         <div className="reveal md:col-span-6">
-          <p className="eyebrow">My Role</p>
-          <p className="mt-3 font-display text-2xl font-bold md:text-3xl">{p.org ? "Co-Founder & CTO" : "Product & Project Lead"}</p>
+          <p className="eyebrow">My part</p>
+          <p className="mt-3 font-display text-2xl font-bold md:text-3xl">{p.org ? "Co-founder, co-owner & CTO" : "Product & Project Lead"}</p>
           {p.role && <p className="mt-5 text-lg leading-relaxed text-white/75">{p.role}</p>}
-          {p.task && (<><p className="eyebrow mt-10">The Task</p><p className="mt-3 text-xl font-semibold leading-snug md:text-2xl">{p.task}</p></>)}
+          {p.task && (<><p className="eyebrow mt-10">The brief</p><p className="mt-3 text-xl font-semibold leading-snug md:text-2xl">{p.task}</p></>)}
         </div>
         <dl className="reveal grid content-start gap-8 border-t border-white/15 pt-8 sm:grid-cols-2 md:col-span-5 md:col-start-8">
           {details.map(([k, v]) => (
@@ -101,14 +116,14 @@ export function CaseStudy({ p, next }: { p: CS; next: { slug: string; title: str
 
       {p.challenge.body && (
         <section className="bg-black/30 py-24 md:py-32" aria-label="The challenge">
-          <Chapter n="01" label="The Challenge" heading={p.challenge.heading}><p className="text-lg leading-relaxed text-white/80 md:text-xl">{p.challenge.body}</p></Chapter>
+          <Chapter n="01" label="What was at stake" heading={p.challenge.heading}><p className="text-lg leading-relaxed text-white/80 md:text-xl">{p.challenge.body}</p></Chapter>
           <Bleed image={p.challenge.image} />
         </section>
       )}
 
       {(p.approach.bullets?.length || p.approach.body) && (
         <section className="py-24 md:py-32" aria-label="The approach">
-          <Chapter n="02" label="The Approach" heading={p.approach.heading}>
+          <Chapter n="02" label="The turn" heading={p.approach.heading}>
             {p.approach.bullets?.length ? <List items={p.approach.bullets} /> : <p className="text-lg text-white/80">{p.approach.body}</p>}
           </Chapter>
           <Bleed image={p.approach.image} />
@@ -137,13 +152,13 @@ export function CaseStudy({ p, next }: { p: CS; next: { slug: string; title: str
 
       {(p.results.stats.length > 0 || p.results.notes.length > 0 || p.results.body) && (
         <section className="py-24 md:py-32" aria-label="The results">
-          <Chapter n="04" label="The Results" heading={p.results.heading}>
+          <Chapter n="04" label="What it moved" heading={p.results.heading}>
             {p.results.notes.length > 0 && <List items={p.results.notes} big />}
             {p.results.body && <p className="text-lg leading-relaxed text-white/80">{p.results.body}</p>}
           </Chapter>
-          {p.results.stats.length > 0 && (
+          {p.results.stats.length > 3 && (
             <ul className={`${wrap} mt-14 grid grid-cols-2 gap-px md:mt-20 md:grid-cols-4`}>
-              {p.results.stats.map((s) => (
+              {p.results.stats.slice(3).map((s) => (
                 <li key={s.label} className="reveal border-t border-white/15 py-6 pr-4">
                   <p className="font-display text-4xl font-bold text-gold md:text-5xl">{s.value}</p>
                   <p className="mt-2 font-semibold">{s.label}</p>
@@ -160,6 +175,14 @@ export function CaseStudy({ p, next }: { p: CS; next: { slug: string; title: str
         <div className={wrap}>
           <p className="eyebrow">Next Case Study</p>
           <Link href={`/portfolio/${next.slug}`} className="mt-3 inline-block font-display text-4xl font-bold transition-colors hover:text-gold md:text-6xl">{next.title} →</Link>
+          <div className="mt-14 border-t border-white/10 pt-10">
+            <p className="eyebrow">Your move</p>
+            <p className="mt-3 font-display text-3xl md:text-5xl">Want this kind of result on your team?</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href="mailto:nabilpervezgg@gmail.com?subject=20-minute%20call" className="ed-mono inline-flex min-h-[48px] items-center bg-gold px-6 text-[#111] transition-colors hover:bg-white">Book a 20-min call</a>
+              <a href="https://nabilpervez.github.io/resume/" target="_blank" rel="noopener" className="ed-mono inline-flex min-h-[48px] items-center border border-white/40 px-6 transition-colors hover:border-gold hover:text-gold">Get the resume</a>
+            </div>
+          </div>
         </div>
       </nav>
     </article>
