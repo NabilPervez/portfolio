@@ -88,14 +88,47 @@
     "category": "Games"
   },
   {
-    "id": "iqra",
-    "title": "Iqra",
-    "name": "Iqra",
-    "description": "Learn Quranic Arabic word by word, with a patient AI teacher.",
-    "url": "https://iqra-quran-arabic.netlify.app/",
-    "iconName": "BookOpen",
+    "id": "quran-coach",
+    "title": "Quran Coach",
+    "name": "Quran Coach",
+    "description": "Recite and get coached. AI listens to your recitation and helps you fix it, ayah by ayah.",
+    "url": "https://quran-coach-ai.netlify.app/",
+    "iconName": "Mic",
     "bgColor": "#0F766E",
-    "height": 290,
+    "height": 300,
+    "category": "Islamic"
+  },
+  {
+    "id": "msa-mobile-coach",
+    "title": "MSA Coach Mobile",
+    "name": "MSA Coach Mobile",
+    "description": "Speak Modern Standard Arabic every day. On-phone AI scores your pronunciation, letter by letter.",
+    "url": "https://msa-mobile-coach.netlify.app/",
+    "iconName": "Mic",
+    "bgColor": "#1E3A8A",
+    "height": 300,
+    "category": "Islamic"
+  },
+  {
+    "id": "qalamcast",
+    "title": "Qalam Cast",
+    "name": "Qalam Cast",
+    "description": "Roots Community and Qalam Institute lectures as a podcast, with a journal for your notes.",
+    "url": "https://qalamcast.netlify.app/",
+    "iconName": "Headphones",
+    "bgColor": "#7C2D12",
+    "height": 300,
+    "category": "Islamic"
+  },
+  {
+    "id": "halaqa-notes",
+    "title": "Halaqa Notes",
+    "name": "Halaqa Notes",
+    "description": "Halaqa series from YouTube, with quick timestamped notes kept as a journal by series.",
+    "url": "https://halaqanotes.netlify.app/",
+    "iconName": "NotebookPen",
+    "bgColor": "#14532D",
+    "height": 300,
     "category": "Islamic"
   },
   {
@@ -121,26 +154,15 @@
     "category": "Productivity"
   },
   {
-    "id": "driftglass",
-    "title": "Driftglass",
-    "name": "Driftglass",
-    "description": "An ambient, glassy visual experience for winding down.",
-    "url": "https://driftglass.netlify.app/",
-    "iconName": "Sparkles",
-    "bgColor": "#6366F1",
-    "height": 340,
-    "category": "Tools & Experiments"
-  },
-  {
-    "id": "noor",
-    "title": "Noor",
-    "name": "Noor",
-    "description": "My personal RAG assistant: ask questions across my whole book library. Python, ChromaDB, Ollama and Claude.",
-    "url": "https://github.com/NabilPervez",
-    "iconName": "Brain",
-    "bgColor": "#CA8A04",
+    "id": "jabber",
+    "title": "Jabber",
+    "name": "Jabber",
+    "description": "A voice journal with an AI that runs fully on your phone. Talk, and it turns your thoughts into notes.",
+    "url": "https://jabberainotes.netlify.app/",
+    "iconName": "Mic",
+    "bgColor": "#4C1D95",
     "height": 300,
-    "category": "Tools & Experiments"
+    "category": "Productivity"
   },
   {
     "id": "digital-business-card",
@@ -352,17 +374,6 @@
     "category": "Islamic"
   },
   {
-    "id": "focusexpo",
-    "title": "Focus Expo",
-    "name": "Focus Expo",
-    "description": "A productivity and focus app that helps you block distractions and conquer your daily goals.",
-    "url": "https://focusexpo.netlify.app/",
-    "iconName": "Activity",
-    "bgColor": "#DC2626",
-    "height": 310,
-    "category": "Productivity"
-  },
-  {
     "id": "onxycall",
     "title": "OnxyCall",
     "name": "OnxyCall",
@@ -482,17 +493,6 @@
     "bgColor": "#be123c",
     "height": 280,
     "category": "Games"
-  },
-  {
-    "id": "fliponomics",
-    "title": "Fliponomics",
-    "name": "Fliponomics",
-    "description": "Flip a coin, make a decision. A simple yet elegant coin flip simulator with smooth animations.",
-    "url": "https://fliponomics.netlify.app/",
-    "iconName": "Activity",
-    "bgColor": "#f59e0b",
-    "height": 270,
-    "category": "Tools & Experiments"
   },
   {
     "id": "liquidlogo",

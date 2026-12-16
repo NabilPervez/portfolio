@@ -28,7 +28,10 @@ import {
     Sparkles,
     Brain,
     CreditCard,
-    Vote
+    Vote,
+    Mic,
+    Headphones,
+    NotebookPen
 } from "lucide-react";
 import React from "react";
 
@@ -47,7 +50,7 @@ const IconMap: { [key: string]: React.ElementType } = {
     "LinkIcon": LinkIcon,
     "Calculator": Calculator,
     "Video": Video,
-    Utensils, Dumbbell, Refrigerator, Music, Crown, Spade, Sun, Code, Sparkles, Brain, CreditCard, Vote
+    Utensils, Dumbbell, Refrigerator, Music, Crown, Spade, Sun, Code, Sparkles, Brain, CreditCard, Vote, Mic, Headphones, NotebookPen
 };
 
 const SECTIONS = ["Islamic", "Productivity", "Health & Fitness", "Games", "Tools & Experiments"];
